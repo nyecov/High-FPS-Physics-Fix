@@ -96,10 +96,12 @@ extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* a_f
 		logger::info("Custom configuration loaded");
 	}
 	if (!HFPF::IEvents::Initialize()) {
-		return 1;
+		logger::critical("Failed to initialize event hooks"sv);
+		return false;
 	}
 	if (!HFPF::IDDispatcher::InitializeDrivers()) {
-		return -1;
+		logger::critical("Failed to initialize drivers"sv);
+		return false;
 	}
 	HFPF::IConfig::ClearConfiguration();
 	return true;
